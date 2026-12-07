@@ -52,15 +52,37 @@ docker exec -i sql-marketplace psql -U postgres -d marketplace < bai1/bai1.sql  
 
 ## Bài 2 (dữ liệu: `seed_truy_van.sql`, chỉ nạp một lần)
 
-- [ ] Nạp `seed_truy_van.sql`
+- [x] Nạp `seed_truy_van.sql` (file ở `bai2/seed_truy_van.sql`)
 - [ ] Kiến thức nền tảng
 - [ ] Kiến thức nâng cao (B)
 - [ ] Kiểm tra nhanh
 - [ ] Bài thực hành
 - [ ] Học cùng AI và tự đánh giá
-- [ ] Bài tập: Cơ bản 1 · Cơ bản 2 · Nâng cao 1 (B) · Nâng cao 2 (B)
-- [ ] Đối chiếu đúng con số trong Yêu cầu kiểm chứng
-- [ ] Chụp ảnh kết quả vào `bai2/anh/`
+- Bài tập (`bai2/bai2.sql`):
+  - Cơ bản 1 – Màn hình tìm kiếm và phân trang (`posts`)
+    - [x] (a) `available`, `category_id = 2`, giá 500.000–5.000.000, giá tăng dần
+    - [x] (b) Tìm từ khóa trong tiêu đề, không phân biệt hoa thường
+    - [x] (c) Tin chưa có mô tả (`IS NULL`)
+    - [x] (d) Trang 3, `pageSize = 10`, tin `available`, mới nhất trước, thứ tự ổn định khi `created_at` trùng
+    - [x] (e) Chạy tiếp trang 1 và trang 2 của truy vấn (d)
+    - [x] Kiểm chứng: (a) 16 hàng, đúng khoảng giá; (c) 134 hàng, `= NULL` trả 0 hàng; (e) ba trang đúng 30 tin phân biệt
+  - Cơ bản 2 – Bảng thống kê
+    - [x] (a) Số tin đăng theo từng trạng thái
+    - [x] (b) Doanh thu `SUM(amount)` đơn `completed` theo từng tháng
+    - [x] (c) Danh mục có 70 tin đang bán
+    - [x] (d) Điểm trung bình `stars` của từng người bán theo `reviewee_id`
+    - [x] Kiểm chứng: (a) tổng các nhóm = 1.000; (b) 12 hàng; (c) 4 danh mục, trạng thái ở `WHERE`, điều kiện đếm ở `HAVING`; (d) 156 người bán
+  - Nâng cao 1 (B) – Báo cáo bằng CTE và xếp hạng
+    - [x] (a) `WITH seller_revenue`: doanh thu đơn `completed` theo người bán, ghép tên, lọc > 20 triệu, sắp giảm dần
+    - [x] (b) Xếp hạng người bán theo `rating` giảm dần bằng cả `RANK()` và `ROW_NUMBER()` trong một truy vấn
+    - [x] (c) 3 tin mới nhất mỗi danh mục bằng `ROW_NUMBER() OVER (PARTITION BY ...)`
+    - [x] Kiểm chứng: (a) 81 người bán, chạy riêng `SELECT * FROM seller_revenue`; (b) 40 người `rating = 5.0` cùng hạng 1 ở `RANK()`, người kế tiếp hạng 41, `ROW_NUMBER()` đánh 1–40; (c) tối đa 24 hàng
+  - Nâng cao 2 (B) – Viết lại correlated subquery
+    - [x] (a) Chỉ ra vì sao subquery là correlated
+    - [x] (b) Viết lại bằng `LEFT JOIN` + `GROUP BY`, cùng kết quả
+    - [x] (c) So sánh hai phiên bản bằng `EXPLAIN ANALYZE`
+    - [x] Kiểm chứng: hai phiên bản cùng 550 hàng, giá trị trùng khớp (dùng `COUNT(o.id)` chứ không phải `COUNT(*)`); bản cũ có `SubPlan` với `loops = 550`, bản mới một lần tổng hợp; thời gian giảm từ ~26 ms xuống dưới 1 ms
+- [x] Chụp ảnh kết quả vào `bai2/anh/`
 - [ ] Push và dán link `bai2/` vào ô nộp bài
 
 ## Bài 3 (dữ liệu: `seed_truy_van.sql`, dùng lại)
