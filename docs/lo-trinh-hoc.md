@@ -48,16 +48,16 @@ docker exec -i sql-marketplace psql -U postgres -d marketplace < bai1/bai1.sql  
     - [x] (c) Tạo chỉ mục cho `category_id` rồi đo lại
     - [x] Kiểm chứng: đường truy cập chuyển từ Seq Scan sang Index Scan hoặc Bitmap Heap Scan, thời gian giảm rõ rệt
 - [x] Chụp ảnh kết quả vào `bai1/anh/`
-- [ ] Push và dán link `bai1/` vào ô nộp bài
+- [x] Push và dán link `bai1/` vào ô nộp bài
 
 ## Bài 2 (dữ liệu: `seed_truy_van.sql`, chỉ nạp một lần)
 
 - [x] Nạp `seed_truy_van.sql` (file ở `bai2/seed_truy_van.sql`)
-- [ ] Kiến thức nền tảng
-- [ ] Kiến thức nâng cao (B)
-- [ ] Kiểm tra nhanh
-- [ ] Bài thực hành
-- [ ] Học cùng AI và tự đánh giá
+- [x] Kiến thức nền tảng
+- [x] Kiến thức nâng cao (B)
+- [x] Kiểm tra nhanh
+- [x] Bài thực hành
+- [x] Học cùng AI và tự đánh giá
 - Bài tập (`bai2/bai2.sql`):
   - Cơ bản 1 – Màn hình tìm kiếm và phân trang (`posts`)
     - [x] (a) `available`, `category_id = 2`, giá 500.000–5.000.000, giá tăng dần
@@ -83,7 +83,7 @@ docker exec -i sql-marketplace psql -U postgres -d marketplace < bai1/bai1.sql  
     - [x] (c) So sánh hai phiên bản bằng `EXPLAIN ANALYZE`
     - [x] Kiểm chứng: hai phiên bản cùng 550 hàng, giá trị trùng khớp (dùng `COUNT(o.id)` chứ không phải `COUNT(*)`); bản cũ có `SubPlan` với `loops = 550`, bản mới một lần tổng hợp; thời gian giảm từ ~26 ms xuống dưới 1 ms
 - [x] Chụp ảnh kết quả vào `bai2/anh/`
-- [ ] Push và dán link `bai2/` vào ô nộp bài
+- [x] Push và dán link `bai2/` vào ô nộp bài
 
 ## Bài 3 (dữ liệu: `seed_truy_van.sql`, dùng lại)
 
