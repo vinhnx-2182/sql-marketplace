@@ -114,18 +114,38 @@ docker exec -i sql-marketplace psql -U postgres -d marketplace < bai1/bai1.sql  
     - [x] (b) Sửa bằng `COUNT(DISTINCT p.id)` hoặc bằng CTE tổng hợp từng quan hệ trước khi ghép
     - [x] Kiểm chứng: số tin ở (b) khớp `SELECT COUNT(*) FROM posts WHERE seller_id = ...`; chỉ ra chênh lệch cụ thể của (a) trên cùng người bán (51 người bán bị lệch, ví dụ `id = 3`: (a) cho 7 tin, thật chỉ 5)
 - [x] Chụp ảnh kết quả vào `bai3/anh/`
-- [ ] Push và dán link `bai3/` vào ô nộp bài
+- [x] Push và dán link `bai3/` vào ô nộp bài
 
 ## Bài 4 (dữ liệu: `seed_truy_van.sql`, dùng lại)
 
-- [ ] Kiến thức nền tảng
-- [ ] Kiến thức nâng cao (B)
-- [ ] Kiểm tra nhanh
-- [ ] Bài thực hành
-- [ ] Học cùng AI và tự đánh giá
-- [ ] Bài tập: Cơ bản 1 · Cơ bản 2 · Nâng cao 1 (B) · Nâng cao 2 (B)
-- [ ] Đối chiếu đúng con số trong Yêu cầu kiểm chứng
-- [ ] Chụp ảnh kết quả vào `bai4/anh/`
+- [x] Kiến thức nền tảng
+- [x] Kiến thức nâng cao (B)
+- [x] Kiểm tra nhanh
+- [x] Bài thực hành
+- [x] Học cùng AI và tự đánh giá
+- Bài tập (`bai4/bai4.sql`):
+  - Cơ bản 1 – Thao tác ghi với `RETURNING`
+    - [x] (a) `INSERT` một tin đăng mới, dùng `RETURNING` lấy `id` và `created_at`
+    - [x] (b) `UPDATE` hạ giá tin đó 10%
+    - [x] (c) `DELETE` chính tin đó, dùng `RETURNING` xác nhận hàng đã xóa
+    - [x] Kiểm chứng: trước (b) và (c) chạy `SELECT` với đúng điều kiện `WHERE` để xác nhận chỉ một hàng bị tác động; thử `DELETE` tin đã có đơn (ví dụ `id = 99`) và đọc thông báo lỗi khóa ngoại
+  - Cơ bản 2 – Transaction cho nghiệp vụ nhiều bước
+    - [x] (a) Transaction hoàn tất đơn `id = 61`: đơn → `completed`, tin tương ứng → `sold` (hiện đơn `confirmed`, tin `reserved`)
+    - [x] (b) Phiên bản có một lệnh sai, dùng `ROLLBACK` hủy toàn bộ
+    - [x] (c) Ba nghiệp vụ: đổi tiêu đề tin; hủy đơn (đơn → `cancelled`, tin → `available`); ghi đánh giá mới — xác định nghiệp vụ nào cần transaction, giải thích từng câu
+    - [x] (d) Transaction cho nghiệp vụ hủy đơn
+    - [x] Kiểm chứng: sau `COMMIT` ở (a) cả đơn và tin đều đổi trạng thái; sau `ROLLBACK` ở (b) `SELECT` thấy không bản ghi nào thay đổi
+  - Nâng cao 1 (B) – Hai phiên song song: lost update và khóa hàng (đề ghi là Bài 3; mở hai phiên psql dùng chung cho cả ba yêu cầu)
+    - [x] (a) Tái hiện lost update: chọn tin giá trên 1 triệu, hai phiên cùng `BEGIN`, cùng đọc `price`, mỗi phiên `UPDATE` về giá trị đã tự tính rồi `COMMIT`; viết lại bằng `UPDATE ... SET price = price - ...`
+    - [x] (b) Tin `available` chưa có đơn (ví dụ `id = 500`): hai phiên cùng chạy nghiệp vụ đặt mua có `SELECT ... FOR UPDATE`
+    - [x] (c) Đặt lại trạng thái ban đầu, chạy lại (b) không dùng `FOR UPDATE`
+    - [x] Kiểm chứng: (a) giá cuối chỉ giảm một lần, bản `price = price - ...` không mất cập nhật, giải thích vì sao; (b) chỉ một phiên tạo được đơn, phiên còn lại `INSERT 0 0`; (c) phiên thứ hai nhận lỗi `duplicate key value violates unique constraint "one_active_order_per_post"` và `COMMIT` của nó thành `ROLLBACK`, nêu khác biệt giữa hai cách về phía ứng dụng
+  - Nâng cao 2 (B) – Tái hiện và phòng tránh deadlock (đề ghi là Bài 4)
+    - [x] (a) Hai phiên: phiên 1 `UPDATE` tin A rồi tin B; phiên 2 `UPDATE` tin B rồi tin A, mỗi lệnh cách nhau để kịp đan xen
+    - [x] (b) Viết lại kịch bản để cả hai phiên cập nhật hai tin theo cùng thứ tự `id` tăng dần
+    - [x] Kiểm chứng: (a) PostgreSQL báo `deadlock detected`, hủy một phiên, phiên còn lại chạy tiếp; (b) không còn deadlock, giải thích 2–3 câu vì sao thứ tự thống nhất loại bỏ vòng chờ
+- [x] Đối chiếu đúng con số trong Yêu cầu kiểm chứng
+- [x] Chụp ảnh kết quả vào `bai4/anh/`
 - [ ] Push và dán link `bai4/` vào ô nộp bài
 
 ## Bài 5 (dữ liệu: `seed_hieu_nang.sql`)
