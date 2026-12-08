@@ -146,19 +146,38 @@ docker exec -i sql-marketplace psql -U postgres -d marketplace < bai1/bai1.sql  
     - [x] Kiểm chứng: (a) PostgreSQL báo `deadlock detected`, hủy một phiên, phiên còn lại chạy tiếp; (b) không còn deadlock, giải thích 2–3 câu vì sao thứ tự thống nhất loại bỏ vòng chờ
 - [x] Đối chiếu đúng con số trong Yêu cầu kiểm chứng
 - [x] Chụp ảnh kết quả vào `bai4/anh/`
-- [ ] Push và dán link `bai4/` vào ô nộp bài
+- [x] Push và dán link `bai4/` vào ô nộp bài
 
 ## Bài 5 (dữ liệu: `seed_hieu_nang.sql`)
 
-- [ ] Nạp `seed_hieu_nang.sql`
+- [x] Nạp `seed_hieu_nang.sql`
 - [ ] Kiến thức nền tảng
 - [ ] Kiến thức nâng cao (B)
 - [ ] Kiểm tra nhanh
 - [ ] Bài thực hành
 - [ ] Học cùng AI và tự đánh giá
-- [ ] Bài tập: Cơ bản 1 · Cơ bản 2 · Nâng cao 1 (B) · Nâng cao 2 (B)
-- [ ] Đối chiếu đúng con số trong Yêu cầu kiểm chứng
-- [ ] Chụp ảnh kết quả vào `bai5/anh/`
+- Bài tập (`bai5/bai5.sql`):
+  - Cơ bản 1 – Đọc `EXPLAIN`, thêm chỉ mục và đo lại (đề ghi là Bài 1)
+    - [x] (a) `EXPLAIN` truy vấn lọc `posts` theo `seller_id = 555`, `category_id = 3`, `id = 12345`; ghi loại scan, `cost`, `rows`
+    - [x] (b) Tạo chỉ mục cho `seller_id`, chạy lại truy vấn đầu và so sánh
+    - [x] (c) Tạo chỉ mục cho `category_id`, chạy lại truy vấn thứ hai và so sánh
+    - [x] (d) Giải thích 2–3 câu vì sao mức cải thiện của hai chỉ mục chênh nhau nhiều
+    - [x] Kiểm chứng: (a) truy vấn theo `id` dùng Index Scan ngay từ đầu (giải thích vì sao), hai truy vấn còn lại Seq Scan; (b) chuyển sang dùng chỉ mục, thời gian giảm khoảng 70 lần; (c) cũng dùng chỉ mục nhưng chỉ nhanh hơn khoảng 2 lần vì mỗi danh mục chiếm ~25.000 trong 200.000 hàng
+  - Cơ bản 2 – Chỉ mục cho trang "tin đăng của tôi" (đề ghi là Bài 2)
+    - [x] (a) `EXPLAIN ANALYZE` truy vấn lọc `seller_id`, sắp xếp `created_at DESC`, lấy 20 tin, với chỉ mục hiện có; tìm bước `Sort`
+    - [x] (b) Đề xuất và tạo chỉ mục phù hợp cho cả điều kiện lọc lẫn thứ tự sắp xếp, rồi đo lại
+    - [x] (c) Nêu 1–2 câu về đánh đổi khi thêm chỉ mục này, xét thao tác đăng tin mới
+    - [x] Kiểm chứng: sau khi tạo chỉ mục đúng, kế hoạch không còn bước sắp xếp riêng (không còn nút `Sort`), dữ liệu lấy theo đúng thứ tự từ chỉ mục
+  - Nâng cao 1 (B) – Composite index và covering index (đề ghi là Bài 3)
+    - [x] (a) Tạo `INDEX (seller_id, status)`, kiểm bằng `EXPLAIN` ba truy vấn: lọc cả hai cột, chỉ lọc `seller_id`, chỉ lọc `status`
+    - [x] (b) Truy vấn chỉ lấy `seller_id, price`: tạo chỉ mục `(seller_id) INCLUDE (price)`, chạy `VACUUM posts`, xác nhận kế hoạch; thử bỏ bước `VACUUM` để quan sát
+    - [x] Kiểm chứng: (a) hai truy vấn đầu dùng được chỉ mục, truy vấn chỉ lọc `status` rơi về Seq Scan; (b) Index Only Scan với `Heap Fetches: 0`; khi chưa `VACUUM` (visibility map chưa cập nhật) kế hoạch vẫn là Bitmap Heap Scan dù chỉ mục đã đủ cột
+  - Nâng cao 2 (B) – Hai vấn đề sinh từ tầng ứng dụng (đề ghi là Bài 4)
+    - [x] (a) N+1: chỉ ra tổng số truy vấn gửi tới database, viết một truy vấn SQL thay thế vòng lặp, mô tả câu vấn đề này xuất hiện thế nào khi dùng ORM ở học phần NestJS
+    - [x] (b) Keyset pagination: tạo chỉ mục `(created_at DESC, id DESC)`, đo `EXPLAIN ANALYZE` cho `LIMIT 20 OFFSET 100000`, lấy mốc `(created_at, id)` của hàng cuối trang đó, viết bản keyset và đo lại
+    - [x] Kiểm chứng: (a) số truy vấn giảm từ 21 xuống 1, truy vấn thay thế trả đủ 20 tin kèm tên người bán; (b) bản `OFFSET` mất khoảng 68 ms còn bản keyset khoảng 0,2 ms, nêu được đánh đổi của keyset
+- [x] Đối chiếu đúng con số trong Yêu cầu kiểm chứng
+- [x] Chụp ảnh kết quả vào `bai5/anh/`
 - [ ] Push và dán link `bai5/` vào ô nộp bài
 
 ## Ghi chú trong quá trình học
