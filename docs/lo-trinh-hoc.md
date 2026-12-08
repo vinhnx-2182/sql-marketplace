@@ -151,11 +151,11 @@ docker exec -i sql-marketplace psql -U postgres -d marketplace < bai1/bai1.sql  
 ## Bài 5 (dữ liệu: `seed_hieu_nang.sql`)
 
 - [x] Nạp `seed_hieu_nang.sql`
-- [ ] Kiến thức nền tảng
-- [ ] Kiến thức nâng cao (B)
-- [ ] Kiểm tra nhanh
-- [ ] Bài thực hành
-- [ ] Học cùng AI và tự đánh giá
+- [x] Kiến thức nền tảng
+- [x] Kiến thức nâng cao (B)
+- [x] Kiểm tra nhanh
+- [x] Bài thực hành
+- [x] Học cùng AI và tự đánh giá
 - Bài tập (`bai5/bai5.sql`):
   - Cơ bản 1 – Đọc `EXPLAIN`, thêm chỉ mục và đo lại (đề ghi là Bài 1)
     - [x] (a) `EXPLAIN` truy vấn lọc `posts` theo `seller_id = 555`, `category_id = 3`, `id = 12345`; ghi loại scan, `cost`, `rows`
@@ -178,7 +178,7 @@ docker exec -i sql-marketplace psql -U postgres -d marketplace < bai1/bai1.sql  
     - [x] Kiểm chứng: (a) số truy vấn giảm từ 21 xuống 1, truy vấn thay thế trả đủ 20 tin kèm tên người bán; (b) bản `OFFSET` mất khoảng 68 ms còn bản keyset khoảng 0,2 ms, nêu được đánh đổi của keyset
 - [x] Đối chiếu đúng con số trong Yêu cầu kiểm chứng
 - [x] Chụp ảnh kết quả vào `bai5/anh/`
-- [ ] Push và dán link `bai5/` vào ô nộp bài
+- [x] Push và dán link `bai5/` vào ô nộp bài
 
 ## Ghi chú trong quá trình học
 
