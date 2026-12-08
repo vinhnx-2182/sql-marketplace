@@ -87,14 +87,33 @@ docker exec -i sql-marketplace psql -U postgres -d marketplace < bai1/bai1.sql  
 
 ## Bài 3 (dữ liệu: `seed_truy_van.sql`, dùng lại)
 
-- [ ] Kiến thức nền tảng
-- [ ] Kiến thức nâng cao (B)
-- [ ] Kiểm tra nhanh
-- [ ] Bài thực hành
-- [ ] Học cùng AI và tự đánh giá
-- [ ] Bài tập: Cơ bản 1 · Cơ bản 2 · Nâng cao 1 (B) · Nâng cao 2 (B)
-- [ ] Đối chiếu đúng con số trong Yêu cầu kiểm chứng
-- [ ] Chụp ảnh kết quả vào `bai3/anh/`
+- [x] Kiến thức nền tảng
+- [x] Kiến thức nâng cao (B)
+- [x] Kiểm tra nhanh
+- [x] Bài thực hành
+- [x] Học cùng AI và tự đánh giá
+- Bài tập (`bai3/bai3.sql`):
+  - Cơ bản 1 – Màn hình danh sách tin và lịch sử đơn hàng
+    - [x] (a) Trang danh sách: 20 tin `available` mới nhất, kèm tiêu đề, giá, tên danh mục, tên người bán, rating (`posts` JOIN `categories` JOIN `users`)
+    - [x] (b) Bỏ `LIMIT` và đếm số hàng
+    - [x] (c) Lịch sử đơn của một người mua: mã đơn, trạng thái, số tiền, tiêu đề tin, tên danh mục, đơn mới nhất trước
+    - [x] (d) Đối chiếu 2 hàng của (c) với dữ liệu gốc bằng truy vấn từng bảng theo `id`
+    - [x] Kiểm chứng: (b) đúng 550 hàng (bằng tổng tin `available`), giải thích vì sao `INNER JOIN` không làm mất hàng nào
+  - Cơ bản 2 – `LEFT JOIN` và vị trí điều kiện lọc
+    - [x] (a) Toàn bộ tin kèm tổng số đơn của mỗi tin
+    - [x] (b) Thêm cột số đơn `completed`, điều kiện trạng thái đặt trong `ON`
+    - [x] (c) Phiên bản đặt điều kiện đó trong `WHERE`, so sánh số hàng hai phiên bản
+    - [x] Kiểm chứng: (a) và (b) đủ 1.000 hàng, tin chưa có đơn nhận giá trị 0; (c) còn 350 hàng, giải thích cơ chế `LEFT JOIN` và vị trí điều kiện lọc
+  - Nâng cao 1 – JOIN một bảng nhiều lần và anti-join
+    - [x] (a) Trang đánh giá: 20 đánh giá mới nhất gồm số sao, nhận xét, tên người viết và người được đánh giá (`users` JOIN hai lần)
+    - [x] (b) Tin `available` chưa từng có đơn: bằng `NOT EXISTS` và `LEFT JOIN ... IS NULL`
+    - [x] (c) Người dùng chưa từng đặt đơn: `NOT EXISTS`, `LEFT JOIN ... IS NULL`, thêm `NOT IN`, giải thích 2–3 câu vì sao `NOT IN` đúng trên dữ liệu mẫu nhưng sai khi có `NULL`
+    - [x] Kiểm chứng: (a) không hàng nào hai cột tên trùng nhau (QT1); (b) hai cách cùng 457 hàng, cùng tập id; (c) 9 người dùng, `NOT IN` cùng kết quả vì `orders.buyer_id` là `NOT NULL`
+  - Nâng cao 2 – Nhân bản hàng khi tổng hợp trên JOIN 1-n
+    - [x] (a) Phiên bản JOIN trực tiếp `users` → `posts` → `orders` rồi `COUNT(p.id)`, quan sát số tin bị đếm sai
+    - [x] (b) Sửa bằng `COUNT(DISTINCT p.id)` hoặc bằng CTE tổng hợp từng quan hệ trước khi ghép
+    - [x] Kiểm chứng: số tin ở (b) khớp `SELECT COUNT(*) FROM posts WHERE seller_id = ...`; chỉ ra chênh lệch cụ thể của (a) trên cùng người bán (51 người bán bị lệch, ví dụ `id = 3`: (a) cho 7 tin, thật chỉ 5)
+- [x] Chụp ảnh kết quả vào `bai3/anh/`
 - [ ] Push và dán link `bai3/` vào ô nộp bài
 
 ## Bài 4 (dữ liệu: `seed_truy_van.sql`, dùng lại)
